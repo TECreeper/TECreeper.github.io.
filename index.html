@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mohamed Harb — student portfolio. Embedded systems, C/C++, digital electronics and mentoring.">
+<meta name="theme-color" content="#101617">
+<title>Mohamed Harb | Student Portfolio</title>
+<style>
+:root{color-scheme:dark;--bg:#101617;--surface:#161e20;--surface2:#1a2526;--text:#edf3ef;--muted:#aab9b8;--accent:#b4ed84;--border:#304140;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}p,h1,h2,h3{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.04em}h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:650}h3{font-size:1.5rem}.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}.skip{position:absolute;top:-100px;left:20px;padding:12px;background:var(--accent);color:var(--bg);z-index:10}.skip:focus{top:12px}.header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;background:rgba(16,22,23,.95);backdrop-filter:blur(12px)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:12px;align-items:center;font-weight:650;white-space:nowrap}.monogram{height:39px;width:44px;display:grid;place-content:center;border:1px solid #48604c;font:700 20px var(--mono);color:var(--text);display:flex;align-items:center}.monogram span,h1 span,.chip-face strong span{color:var(--accent)}.nav-links{display:flex;align-items:center;gap:27px;font-size:.93rem;color:var(--muted)}.nav-links a:hover,.footer a:hover{color:var(--accent)}.nav-github{border:1px solid var(--border);padding:8px 15px;border-radius:5px;color:var(--text)}.menu{display:none}
+.hero{min-height:590px;display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center;padding-block:65px 70px}.eyebrow{font-family:var(--mono);font-size:.85rem;color:var(--accent);letter-spacing:.05em;margin:0 0 16px;text-transform:uppercase}.led{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:7px}h1{font-size:clamp(4rem,8.5vw,7.2rem);line-height:.94;font-weight:700;letter-spacing:-.075em;margin-bottom:24px}.hero-lead{font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.35;font-weight:550;letter-spacing:-.025em;max-width:490px}.intro{color:var(--muted);max-width:490px;margin-top:14px;line-height:1.75}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:5px;font-weight:650;text-align:center;transition:background .2s,border-color .2s,transform .2s}.button:hover{transform:translateY(-2px)}.primary{background:var(--accent);color:#182218;border:1px solid var(--accent)}.primary:hover{background:#cef5ab}.secondary{border:1px solid #4c605a;background:transparent}.secondary:hover{border-color:var(--accent);background:#1d2a24}
+.hero-art{height:435px;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:radial-gradient(ellipse at center,#233c30 0%,transparent 66%),linear-gradient(#293b3938 1px,transparent 1px),linear-gradient(90deg,#293b3938 1px,transparent 1px),#131e1d;background-size:auto,25px 25px,25px 25px,auto;display:grid;place-content:center}.hero-art:before{content:"";position:absolute;inset:18px;border:1px solid #3b5042;clip-path:polygon(0 0,17% 0,17% 1%,1% 1%,1% 17%,0 17%,0 83%,1% 83%,1% 99%,17% 99%,17% 100%,83% 100%,83% 99%,99% 99%,99% 83%,100% 83%,100% 17%,99% 17%,99% 1%,83% 1%,83% 0)}.chip{width:190px;height:190px;position:relative;z-index:2;transform:rotate(-8deg);filter:drop-shadow(0 10px 30px #0008)}.chip-face{position:absolute;inset:0;padding:18px;background:linear-gradient(145deg,#344741,#172321);border:2px solid #617c64;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 5px #15221e,inset 0 0 0 6px #41584a}.chip-small{font:10px var(--mono);letter-spacing:.04em;color:#a9c1ac;margin-top:14px}.chip-face strong{font:700 72px/.95 var(--mono);letter-spacing:-.12em;color:#e3eee4}.chip-bottom{display:flex;justify-content:space-between;font:11px var(--mono);color:#adbfad}.chip-notch{position:absolute;width:10px;height:10px;border:1px solid #8aa38b;border-radius:50%;top:12px;left:12px}.pins{position:absolute}.pins.left,.pins.right{width:23px;top:17px;bottom:17px;background:repeating-linear-gradient(to bottom,#819b7e 0 5px,transparent 5px 14px)}.pins.left{right:100%}.pins.right{left:100%}.pins.top,.pins.bottom{height:23px;left:17px;right:17px;background:repeating-linear-gradient(to right,#819b7e 0 5px,transparent 5px 14px)}.pins.top{bottom:100%}.pins.bottom{top:100%}.trace{position:absolute;width:42%;height:24%;border:1px solid #527f58;border-left:none;border-bottom:none;opacity:.58;transform:skewY(-13deg)}.trace:before{content:"";position:absolute;width:7px;height:7px;border:1px solid #82a974;border-radius:50%;top:-4px;left:-4px}.t1{top:19%;left:1%}.t2{top:25%;left:1%;width:34%}.t3{top:12%;right:0;transform:scaleX(-1) skewY(-12deg)}.t4{bottom:15%;right:0;transform:scale(-1,-1) skewY(-13deg)}.t5{bottom:25%;left:4%;transform:scaleY(-1) skewY(-13deg)}.t6{bottom:8%;left:8%;transform:scaleY(-1) skewY(-13deg)}.art-caption{position:absolute;bottom:25px;left:0;right:0;text-align:center;font:12px var(--mono);letter-spacing:.14em;color:#91ae94}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--border);padding:26px 0}.stats>div{padding:4px 28px;border-left:1px solid var(--border)}.stats>div:first-child{padding-left:0;border:0}.stats strong{font-size:2.6rem;font-weight:650;letter-spacing:-.055em;line-height:1.2}.stats strong span{font-family:var(--mono);font-size:1rem;color:var(--accent);letter-spacing:0}.stats p{color:var(--muted);margin-top:5px}.section{padding-block:81px;border-bottom:1px solid var(--border)}.about,.experience{display:grid;grid-template-columns:1fr 1fr;gap:70px}.about-text{font-size:1.075rem;line-height:1.8;color:var(--muted);padding-top:15px}.about-text p+p{margin-top:16px}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.skill-card{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}.symbol{height:46px;width:46px;display:grid;place-items:center;background:#24382c;color:var(--accent);font:700 23px var(--mono);border-radius:6px}.skill-card p,.project-copy p:not(.eyebrow),.timeline article>p:last-child,.contact p:not(.eyebrow){color:var(--muted);line-height:1.7}.tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:5px 0 0}.tags li{font: .83rem/1.35 var(--mono);color:#ccdad1;border:1px solid #3a5047;border-radius:4px;padding:6px 9px;background:#1a2823}.skill-card .tags{margin-top:auto}
+.project{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border:1px solid var(--border);border-radius:10px;margin-top:34px;background:var(--surface)}.project-visual{min-height:360px;background:linear-gradient(#30473a38 1px,transparent 1px),linear-gradient(90deg,#30473a38 1px,transparent 1px),#15231e;background-size:20px 20px;display:flex;flex-direction:column;justify-content:space-between;padding:26px;gap:22px;border-right:1px solid var(--border)}.diagram-top{display:flex;justify-content:space-between;gap:10px;font:12px var(--mono);color:#a5c4a7}.diagram{padding:10px 0}.diagram-row{display:flex;justify-content:center;gap:14px}.node{flex:1;border:1px solid #6b8c6f;padding:18px 8px;text-align:center;background:#1d3228;font:600 13px var(--mono);color:#d2e4d2;min-height:65px;display:grid;place-content:center;position:relative}.node.accent{background:#b4ed84;color:#162416;border-color:#b4ed84}.bus{margin:27px 0;height:4px;background:#8ebd80;position:relative;text-align:center}.bus span{position:relative;top:-13px;background:#15231e;color:#d0e8c8;font:12px var(--mono);padding:5px 10px}.diagram-row:first-child .node:after,.diagram-row:last-child .node:before{content:"";position:absolute;left:50%;width:1px;height:27px;background:#8ebd80}.diagram-row:first-child .node:after{top:100%}.diagram-row:last-child .node:before{bottom:100%}.pixels{color:#b4ed84;font-size:12px;margin-top:3px}.diagram-footer{color:#a1b6a5;font:12px var(--mono)}.project-copy{padding:34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}.project-copy .eyebrow{margin:0}.project-copy h3{font-size:2rem}.timeline{padding-left:25px;border-left:1px solid #54715a}.timeline article{position:relative;padding:4px 0 36px}.timeline article:last-child{padding-bottom:0}.time-marker{position:absolute;left:-31px;top:10px;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}.time{font:.9rem var(--mono);color:var(--accent);margin-bottom:10px}.timeline h3{margin-bottom:10px}.contact{display:flex;gap:30px;justify-content:space-between;align-items:center;padding:37px;margin-block:60px;background:#1c2b22;border:1px solid #3c5641;border-radius:10px}.contact h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:10px}.contact .button{white-space:nowrap}.footer{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-block:26px;color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.shell{width:calc(100% - 40px)}.hero{gap:30px;grid-template-columns:1.15fr .85fr;min-height:0}.hero-art{height:360px}.chip{scale:.8}.nav-links{gap:17px}.brand-name{display:none}.skills-grid{gap:10px}.skill-card{padding:20px}.about,.experience{gap:35px}.project-copy{padding:25px}}@media(max-width:670px){html{scroll-padding-top:74px}.shell{width:calc(100% - 32px)}.nav{height:64px}.brand-name{display:inline}.menu{display:flex;flex-direction:column;gap:6px;background:transparent;border:1px solid var(--border);border-radius:4px;padding:12px;cursor:pointer}.menu span{width:19px;height:2px;background:var(--text)}.nav-links{display:none;position:absolute;top:63px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:20px;flex-direction:column;align-items:stretch;gap:6px}.nav-links.open{display:flex}.nav-links a{padding:10px}.hero{grid-template-columns:1fr;padding-block:50px 30px;gap:34px}.hero-art{height:300px}.hero h1{font-size:clamp(4rem,15vw,6rem)}.stats{gap:0;grid-template-columns:1fr;padding:0}.stats>div,.stats>div:first-child{padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid var(--border)}.stats>div:last-child{border:0}.stats strong{font-size:2rem;white-space:nowrap}.stats p{text-align:right;margin:0;font-size:.92rem}.section{padding-block:49px}.about,.experience,.project{grid-template-columns:1fr;gap:24px}.about-text{padding-top:0;font-size:1rem}.skills-grid{grid-template-columns:1fr;margin-top:24px}.project{margin-top:24px;gap:0}.project-visual{border-right:0;border-bottom:1px solid var(--border);min-height:300px;padding:18px}.diagram-top{font-size:10px}.diagram-row{gap:8px}.node{font-size:12px}.contact{flex-direction:column;align-items:flex-start;padding:24px;margin-block:40px;gap:24px}.footer{font-size:.84rem}.section h2{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="#home"><span class="monogram">MH<span>.</span></span><span class="brand-name">Mohamed Harb</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <a class="nav-github" href="https://github.com/TECreeper" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero shell" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="led"></span> Student · Innovation University</p>
+    <h1>Mohamed<br>Harb<span>.</span></h1>
+    <p class="hero-lead">Exploring the intersection of hardware and software.</p>
+    <p class="intro">I'm a Computers and Information Technology student at Innovation University, interested in embedded systems, digital electronics and programming. I enjoy turning ideas into working systems and sharing what I learn with others.</p>
+    <div class="actions"><a class="button primary" href="#projects">Explore my work</a><a class="button secondary" href="https://github.com/TECreeper" target="_blank" rel="noopener noreferrer">Visit GitHub</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="trace t1"></div><div class="trace t2"></div><div class="trace t3"></div><div class="trace t4"></div><div class="trace t5"></div><div class="trace t6"></div>
+    <div class="chip"><div class="pins left"></div><div class="pins right"></div><div class="pins top"></div><div class="pins bottom"></div><div class="chip-face"><div class="chip-notch"></div><span class="chip-small">EMBEDDED SYSTEMS</span><strong>MH<span>.</span></strong><div class="chip-bottom">C / C++<span>0x04</span></div></div></div>
+    <span class="art-caption">HARDWARE × SOFTWARE</span>
+  </div>
+</section>
+<div class="shell">
+  <section class="stats" aria-label="Training and experience">
+    <div><strong>120<span> hrs</span></strong><p>Embedded Systems Diploma</p></div>
+    <div><strong>20<span> hrs</span></strong><p>Embedded Systems Mentoring</p></div>
+    <div><strong>4<span> bit</span></strong><p>Custom CPU Project</p></div>
+  </section>
+  <section class="section about" id="about">
+    <div class="section-intro"><p class="eyebrow">About me</p><h2>Curiosity meets<br>hands-on learning.</h2></div>
+    <div class="about-text"><p>I study Computers and Information Technology at Innovation University and am building a foundation in embedded systems through technical training, programming and digital hardware projects.</p><p>I've completed a 120-hour diploma in embedded systems and gained experience in C and C++, data structures, object-oriented programming, Git and Proteus. I also have experience mentoring with the Embedded Systems Club at Innovation University, where I spent 20 hours supporting fellow learners.</p></div>
+  </section>
+  <section class="section" id="skills">
+    <p class="eyebrow">Technical skills</p><h2>What I work with.</h2>
+    <div class="skills-grid">
+      <article class="skill-card"><div class="symbol" aria-hidden="true">&lt;/&gt;</div><h3>Programming</h3><p>Software fundamentals and structured problem solving.</p><ul class="tags"><li>C</li><li>C++</li><li>Data Structures</li><li>OOP</li></ul></article>
+      <article class="skill-card"><div class="symbol" aria-hidden="true">▦</div><h3>Embedded Systems</h3><p>Digital logic, microcontrollers and hardware-oriented systems.</p><ul class="tags"><li>Embedded Systems</li><li>Digital Electronics</li><li>Microcontrollers</li></ul></article>
+      <article class="skill-card"><div class="symbol" aria-hidden="true">⌘</div><h3>Development Tools</h3><p>Version control, circuit simulation and project documentation.</p><ul class="tags"><li>Git</li><li>GitHub</li><li>Proteus</li></ul></article>
+    </div>
+  </section>
+  <section class="section" id="projects">
+    <p class="eyebrow">Selected work</p><h2>From concept to system.</h2>
+    <article class="project">
+      <div class="project-visual" role="img" aria-label="Conceptual diagram of a four-bit computer with registers, ALU, control unit, memory and display interface.">
+        <div class="diagram-top"><span>TTL 4-BIT COMPUTER</span><span>ARCHITECTURE</span></div>
+        <div class="diagram">
+          <div class="diagram-row"><div class="node">Registers</div><div class="node accent">ALU</div><div class="node">Control</div></div>
+          <div class="bus"><span>4-BIT DATA BUS</span></div>
+          <div class="diagram-row"><div class="node">Memory</div><div class="node display">Display / I/O<span class="pixels">0101</span></div></div>
+        </div>
+        <div class="diagram-footer">Simplified conceptual diagram</div>
+      </div>
+      <div class="project-copy"><p class="eyebrow">Digital electronics</p><h3>TTL 4-bit Computer</h3><p>A custom 4-bit computer built around digital logic ICs, with an arithmetic logic unit, registers, memory and control circuitry. The project explores how a processor executes instructions and interacts with display hardware.</p><ul class="tags"><li>TTL Logic</li><li>Computer Architecture</li><li>Proteus</li><li>Embedded Systems</li></ul><a class="button secondary" href="https://github.com/TECreeper/TTL-4-BIT-Computer" target="_blank" rel="noopener noreferrer">View repository</a></div>
+    </article>
+  </section>
+  <section class="section experience" id="experience">
+    <div class="section-intro"><p class="eyebrow">Experience &amp; education</p><h2>Always learning.<br>Always sharing.</h2></div>
+    <div class="timeline">
+      <article><div class="time-marker"></div><p class="time">Higher education · Student</p><h3>Innovation University</h3><p>Computers and Information Technology.</p></article>
+      <article><div class="time-marker"></div><p class="time">120 hours · Diploma</p><h3>Embedded Systems Diploma</h3><p>Technical training focused on embedded systems and building a foundation in hardware and software.</p></article>
+      <article><div class="time-marker"></div><p class="time">20 hours · Mentoring</p><h3>Embedded Systems Club — Innovation University</h3><p>Mentoring experience supporting fellow learners in embedded systems and sharing technical knowledge.</p></article>
+    </div>
+  </section>
+  <section class="contact" id="contact"><div><p class="eyebrow">Connect</p><h2>Let's build something.</h2><p>Find my projects and follow my learning journey on GitHub.</p></div><a class="button primary" href="https://github.com/TECreeper" target="_blank" rel="noopener noreferrer">GitHub · TECreeper</a></section>
+</div>
+</main>
+<footer class="shell footer"><span>© 2026 Mohamed Harb</span><a href="#home">Back to top</a></footer>
+<script>
+const menu=document.querySelector(".menu");
+const links=document.querySelector(".nav-links");
+function closeMenu(){links.classList.remove("open");menu.setAttribute("aria-expanded","false");}
+menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&links.classList.contains("open")){closeMenu();menu.focus()}});
+
+</script>
+</body>
+</html>
